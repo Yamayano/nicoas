@@ -123,11 +123,11 @@
   .hero-scene::after{content:"";position:absolute;inset:0;
     background:linear-gradient(90deg,rgba(255,248,236,.88) 0%,rgba(255,248,236,.55) 34%,rgba(255,248,236,0) 62%),
                linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 18%)}
-  .hero-panel{width:min(580px,92vw);background:rgba(255,253,247,.88);border:1.5px solid var(--line);border-radius:28px;
-    padding:2.4rem 2.6rem;box-shadow:0 18px 44px rgba(31,77,58,.14);backdrop-filter:blur(6px);text-align:left}
-  .hero-catch{font-size:clamp(2rem,2.8vw,2.45rem);white-space:nowrap;line-height:1.5;letter-spacing:.05em;color:var(--green-dark);text-wrap:balance}
-  .hero-catch span{letter-spacing:.05em!important}
-  .hero-lead{margin-top:1.1rem;font-size:1rem;line-height:1.8;color:#4A5A52}
+  .hero-panel{width:min(760px,64vw);justify-self:start;background:rgba(255,253,247,.88);border:1.5px solid var(--line);border-radius:28px;
+    padding:2.2rem 2.4rem;box-shadow:0 18px 44px rgba(31,77,58,.14);backdrop-filter:blur(6px);text-align:left}
+  .hero-catch{font-size:clamp(1.85rem,2.45vw,2.2rem);white-space:nowrap;line-height:1.35;letter-spacing:0;color:var(--green-dark)}
+  .hero-catch span{letter-spacing:0!important;white-space:nowrap;text-wrap:nowrap}
+  .hero-lead{margin-top:1rem;font-size:1rem;line-height:1.8;color:#4A5A52;white-space:nowrap}
   .hero-buttons{margin-top:1.6rem;display:flex;gap:.8rem}
   .hero-buttons a{flex:1;padding:.85rem 1rem!important;font-size:.95rem!important}
   .hero-sun{display:none;position:absolute;top:9%;right:7%;width:74px;height:74px;border-radius:50%;
@@ -178,10 +178,10 @@
       linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 14%)}
     .hero-sun{width:48px;height:48px;top:5%;right:6%}
     .cloud-a{left:56%}
-    .hero-panel{padding:1.5rem 1.4rem;border-radius:22px;width:calc(100vw - 2.5rem)}
-    .hero-catch{font-size:1.48rem;line-height:1.55;letter-spacing:.04em}
-    .hero-catch span{letter-spacing:.04em!important}
-    .hero-lead{margin-top:.8rem;font-size:.92rem}
+    .hero-panel{padding:1.3rem .9rem;border-radius:22px;width:calc(100vw - 1.5rem)}
+    .hero-catch{font-size:4.35vw;line-height:1.4;letter-spacing:0}
+    .hero-catch span{letter-spacing:0!important}
+    .hero-lead{margin-top:.7rem;font-size:.92rem}
     .hero-buttons{margin-top:1.2rem;gap:.6rem}
     .hero-buttons a{padding:.75rem .4rem!important;font-size:.85rem!important}
   }
@@ -238,7 +238,10 @@
   @media (max-width:767px){
     .text-spacing-lg{letter-spacing:.03em}
     .cta-box a.px-6{padding-left:.9rem;padding-right:.9rem}
-    #articles h2{font-size:1.45rem;letter-spacing:0;word-break:auto-phrase}
+    #articles h2{font-size:1.3rem;letter-spacing:0;white-space:nowrap}
+    #voice h2{font-size:1.35rem;letter-spacing:0;white-space:nowrap}
+    /* let sentences flow instead of breaking at every authored <br> */
+    #story p br,#think p br{display:none}
   }
 </style>
 </head>
@@ -274,7 +277,7 @@
 <div class="z-10 md:ml-12 hero-panel">
 <div class="hero-stack">
   <div class="hero-catch font-serif font-bold">
-    <span>「ないもの」を数えるのは<br>もうやめよう。</span>
+    <span>「ないもの」を数えるのはもうやめよう。</span>
   </div>
   <div class="hero-lead">
       あなただけの物語で合格のその先へ。
