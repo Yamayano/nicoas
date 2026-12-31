@@ -38,9 +38,9 @@
         extend: {
           colors: {
             brand: {
-              blue: '#0070E0',
-              lightBlue: '#E6F4FF',
-              textGray: '#333333',
+              blue: '#17705A',
+              lightBlue: '#E4F3E8',
+              textGray: '#2F3A36',
             }
           },
           fontFamily: {
@@ -51,10 +51,135 @@
       }
     }
   </script>
+
+<style data-purpose="tsukuba-design">
+  :root{
+    --cream:#FFF8EC; --cream-2:#FFFDF7; --mint:#E4F3E8; --mint-deep:#BFE3CC;
+    --green:#17705A; --green-dark:#1F4D3A; --ink:#2F3A36; --accent:#E4572E;
+    --sky:#DCEFF2; --line:#CFE4D4;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink)}
+  ::selection{background:var(--mint-deep)}
+  header{background:rgba(255,248,236,.92)!important;border-bottom:1.5px solid var(--line)!important;backdrop-filter:blur(10px)}
+  nav a{position:relative}
+  nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;border-radius:99px;background:var(--accent);transition:width .3s ease}
+  nav a:hover::after{width:100%}
+  /* buttons */
+  .btn-accent{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;
+    box-shadow:0 8px 20px rgba(228,87,46,.28)}
+  .btn-accent:hover{background:#C94A24!important}
+  a[class*="rounded"]{transition:transform .25s ease,box-shadow .25s ease,background-color .2s ease,color .2s ease}
+  /* hero */
+  #hero{background:linear-gradient(180deg,#EAF4EF 0%,var(--cream) 78%);min-height:92svh!important;padding:0!important}
+  .hero-scene{position:absolute;inset:0;overflow:hidden}
+  .hero-scene img{width:100%;height:112%;object-fit:cover;object-position:center 62%;will-change:transform}
+  .hero-scene::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(255,248,236,.88) 0%,rgba(255,248,236,.55) 34%,rgba(255,248,236,0) 62%),
+               linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 18%)}
+  .hero-panel{background:rgba(255,253,247,.82);border:1.5px solid var(--line);border-radius:28px;
+    padding:2rem 1.6rem;box-shadow:0 18px 44px rgba(31,77,58,.14);backdrop-filter:blur(6px)}
+  .hero-sun{position:absolute;top:9%;right:7%;width:74px;height:74px;border-radius:50%;
+    background:var(--accent);opacity:.9;animation:sunDrift 9s ease-in-out infinite alternate;z-index:1}
+  .hero-cloud{position:absolute;width:150px;height:44px;border-radius:99px;background:rgba(255,255,255,.85);z-index:1;
+    animation:cloudDrift 16s ease-in-out infinite alternate}
+  .hero-cloud::before,.hero-cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+  .hero-cloud::before{width:64px;height:64px;top:-30px;left:26px}
+  .hero-cloud::after{width:44px;height:44px;top:-18px;right:24px}
+  .cloud-a{top:14%;left:44%}
+  .cloud-b{top:24%;right:22%;transform:scale(.65);animation-duration:21s}
+  @keyframes sunDrift{from{transform:translateY(0)}to{transform:translateY(14px)}}
+  @keyframes cloudDrift{from{margin-left:0}to{margin-left:56px}}
+  /* sections */
+  main section{position:relative}
+  #story{background:var(--cream-2)!important}
+  #think{background:var(--mint)!important}
+  #pricing{background:var(--cream)!important}
+  #voice{background:linear-gradient(180deg,var(--mint),#EDF6EF)!important}
+  #result{background:var(--cream-2)!important}
+  #articles{background:var(--cream)!important}
+  main section h2{color:var(--green-dark);letter-spacing:.02em}
+  /* section labels (existing ● text) become pills */
+  main section span.text-brand-blue.font-bold.block{
+    display:inline-block!important;background:#fff;border:1.5px solid var(--mint-deep);
+    color:var(--green)!important;border-radius:99px;padding:.35rem 1rem;font-size:.8rem}
+  /* cards */
+  .lift{transition:transform .3s ease,box-shadow .3s ease}
+  .lift:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(31,77,58,.16)}
+  #pricing .lift,#voice .lift,#articles .lift{border:1.5px solid var(--line)!important;border-radius:24px!important;background:#fff}
+  #pricing .lift.recommended-card{border:2.5px solid var(--accent)!important;
+    box-shadow:0 20px 44px rgba(228,87,46,.18)}
+  #result .result-box{border:1.5px solid var(--line)!important;border-radius:24px!important;overflow:hidden}
+  details summary{border-radius:14px}
+  details summary:hover{background:var(--mint)!important}
+  /* CTA + footer */
+  .cta-box{background:var(--mint)!important;border:1.5px solid var(--mint-deep)!important;border-radius:32px!important;
+    box-shadow:0 18px 40px rgba(31,77,58,.12)}
+  footer{background:var(--green-dark)!important;color:#DCE9DE!important;border-top:none!important}
+  footer a{color:#fff!important}
+  /* reveal stagger */
+  .reveal-item{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-item.is-visible{opacity:1;transform:none}
+  @media (max-width:767px){
+    #hero{min-height:0!important;padding:2.5rem 0 3rem!important}
+    .hero-scene img{object-position:center 70%}
+    .hero-scene::after{background:linear-gradient(180deg,rgba(255,248,236,.92) 0%,rgba(255,248,236,.45) 46%,rgba(255,248,236,0) 78%),
+      linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 16%)}
+    .hero-sun{width:48px;height:48px;top:5%;right:6%}
+    .cloud-a{left:56%}
+    .hero-panel{padding:1.4rem 1.1rem;border-radius:22px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero-sun,.hero-cloud{animation:none!important}
+    .lift,.reveal-item,a[class*="rounded"]{transition:none!important}
+    .lift:hover{transform:none}
+    .reveal-item{opacity:1!important;transform:none!important}
+  }
+
+  /* illustration bands distributed across the page */
+  .scene-band{position:relative;overflow:hidden;border-radius:32px;border:1.5px solid var(--line);
+    box-shadow:0 16px 38px rgba(31,77,58,.13)}
+  .scene-band img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+  .band-working{height:340px;margin-top:3.5rem}
+  .band-working img{object-position:center 42%}
+  .band-rocket{height:210px;margin-top:2.5rem}
+  .band-rocket img{object-position:26% 30%}
+  .band-pricing{height:170px;margin:-2rem 0 3rem}
+  .band-pricing img{object-position:70% 58%}
+  .band-articles{height:190px;margin-bottom:3rem}
+  .band-articles img{object-position:78% 40%}
+  .cta-scene{position:absolute;inset:0;overflow:hidden}
+  .cta-scene img{width:100%;height:120%;object-fit:cover;object-position:center 66%;opacity:.20}
+  .footer-scene{height:190px;overflow:hidden}
+  .footer-scene img{width:100%;height:130%;object-fit:cover;object-position:center 78%;display:block}
+  .article-band{height:96px;overflow:hidden;border-bottom:1.5px solid var(--line)}
+  .article-band img{width:100%;height:160%;object-fit:cover;object-position:center 34%;display:block}
+  @media (max-width:767px){
+    .band-working{height:220px}.band-rocket{height:150px}
+    .band-pricing{height:120px}.band-articles{height:130px}
+    .footer-scene{height:130px}.article-band{height:70px}
+  }
+</style>
+<style data-purpose="line-breaks">
+  /* natural Japanese line breaking: strict kinsoku, no orphan last lines */
+  body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+  h1,h2,h3,h4{text-wrap:balance}
+  p,li,td,th,summary,figcaption,blockquote,div,span{text-wrap:pretty;word-break:auto-phrase}
+  header a{white-space:nowrap}
+  header span{white-space:nowrap}
+  @media (max-width:767px){
+    header .max-w-7xl{padding-left:.6rem;padding-right:.6rem}
+    header span.text-\[10px\]{font-size:8.5px;letter-spacing:-.02em}
+    header .space-x-4{gap:.45rem}
+    header .space-x-4>*{margin-left:0!important}
+    header a.px-4{padding-left:.65rem;padding-right:.65rem;font-size:.78rem}
+  }
+</style>
 </head>
-<body class="bg-gray-50 text-brand-textGray font-sans">
+<body class="text-brand-textGray font-sans">
   <!-- Header -->
-  <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+  <header class="sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
       <div class="flex items-center">
         <a href="/" class="flex flex-col items-start">
@@ -71,10 +196,11 @@
       </nav>
       <div class="flex items-center space-x-4">
         <a class="text-brand-blue text-sm font-bold border border-brand-blue px-4 py-2 rounded hover:bg-brand-blue hover:text-white transition" href="https://forms.gle/JKnYPQbxd2nZUj9V9" target="_blank">資料請求</a>
-        <a class="bg-brand-blue text-white text-sm font-bold px-4 py-2 rounded hover:bg-blue-600 transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">今すぐ申し込む</a>
+        <a class="btn-accent text-sm font-bold px-4 py-2 rounded-full transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">今すぐ申し込む</a>
       </div>
     </div>
   </header>
+  <div class="article-band" aria-hidden="true"><img src="/tsukuba-aerial.jpg" alt=""></div>
 
   <!-- Breadcrumb -->
   <div class="max-w-4xl mx-auto px-4 py-6 text-xs text-gray-500">

@@ -35,9 +35,9 @@
         extend: {
           colors: {
             brand: {
-              blue: '#0070E0',
-              lightBlue: '#E6F4FF',
-              textGray: '#333333',
+              blue: '#17705A',
+              lightBlue: '#E4F3E8',
+              textGray: '#2F3A36',
             }
           },
           fontFamily: {
@@ -96,8 +96,155 @@
       .hover-float:hover { transform: none !important; box-shadow: none !important; }
     }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head>
-<body class="bg-white text-brand-textGray font-sans">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style data-purpose="tsukuba-design">
+  :root{
+    --cream:#FFF8EC; --cream-2:#FFFDF7; --mint:#E4F3E8; --mint-deep:#BFE3CC;
+    --green:#17705A; --green-dark:#1F4D3A; --ink:#2F3A36; --accent:#E4572E;
+    --sky:#DCEFF2; --line:#CFE4D4;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink)}
+  ::selection{background:var(--mint-deep)}
+  header{background:rgba(255,248,236,.92)!important;border-bottom:1.5px solid var(--line)!important;backdrop-filter:blur(10px)}
+  header a{white-space:nowrap}
+  nav a{position:relative}
+  nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;border-radius:99px;background:var(--accent);transition:width .3s ease}
+  nav a:hover::after{width:100%}
+  /* buttons */
+  .btn-accent{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;
+    box-shadow:0 8px 20px rgba(228,87,46,.28)}
+  .btn-accent:hover{background:#C94A24!important}
+  a[class*="rounded"]{transition:transform .25s ease,box-shadow .25s ease,background-color .2s ease,color .2s ease}
+  /* hero */
+  #hero{background:linear-gradient(180deg,#EAF4EF 0%,var(--cream) 78%);min-height:92svh!important;padding:0!important}
+  .hero-scene{position:absolute;inset:0;overflow:hidden}
+  .hero-scene img{width:100%;height:112%;object-fit:cover;object-position:center 62%;will-change:transform}
+  .hero-scene::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(255,248,236,.88) 0%,rgba(255,248,236,.55) 34%,rgba(255,248,236,0) 62%),
+               linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 18%)}
+  .hero-panel>div{align-items:center!important;gap:1.75rem!important}
+  .hero-panel .justify-end{max-width:210px}
+  .hero-panel{width:fit-content;max-width:92vw;background:rgba(255,253,247,.86);border:1.5px solid var(--line);border-radius:28px;
+    padding:1.6rem 1.35rem;box-shadow:0 18px 44px rgba(31,77,58,.14);backdrop-filter:blur(6px)}
+  /* keep the vertical catch copy in exactly two columns */
+  .hero-panel .vertical-rl{font-size:2.25rem;line-height:1.8;letter-spacing:.06em;white-space:nowrap}
+  .hero-panel .vertical-rl span{letter-spacing:.06em!important}
+  .hero-sun{display:none;position:absolute;top:9%;right:7%;width:74px;height:74px;border-radius:50%;
+    background:var(--accent);opacity:.9;animation:sunDrift 9s ease-in-out infinite alternate;z-index:1}
+  .hero-cloud{display:none;position:absolute;width:150px;height:44px;border-radius:99px;background:rgba(255,255,255,.55);z-index:1;
+    animation:cloudDrift 16s ease-in-out infinite alternate}
+  .hero-cloud::before,.hero-cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+  .hero-cloud::before{width:64px;height:64px;top:-30px;left:26px}
+  .hero-cloud::after{width:44px;height:44px;top:-18px;right:24px}
+  .cloud-a{top:14%;left:44%}
+  .cloud-b{top:24%;right:22%;transform:scale(.65);animation-duration:21s}
+  @keyframes sunDrift{from{transform:translateY(0)}to{transform:translateY(14px)}}
+  @keyframes cloudDrift{from{margin-left:0}to{margin-left:56px}}
+  /* sections */
+  main section{position:relative}
+  #story{background:var(--cream-2)!important}
+  #think{background:var(--mint)!important}
+  #pricing{background:var(--cream)!important}
+  #voice{background:linear-gradient(180deg,var(--mint),#EDF6EF)!important}
+  #result{background:var(--cream-2)!important}
+  #articles{background:var(--cream)!important}
+  main section h2{color:var(--green-dark);letter-spacing:.02em}
+  /* section labels (existing ● text) become pills */
+  main section span.text-brand-blue.font-bold.block{
+    display:inline-block!important;background:#fff;border:1.5px solid var(--mint-deep);
+    color:var(--green)!important;border-radius:99px;padding:.35rem 1rem;font-size:.8rem}
+  /* cards */
+  .lift{transition:transform .3s ease,box-shadow .3s ease}
+  .lift:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(31,77,58,.16)}
+  #pricing .lift,#voice .lift,#articles .lift{border:1.5px solid var(--line)!important;border-radius:24px!important;background:#fff}
+  #pricing .lift.recommended-card{border:2.5px solid var(--accent)!important;
+    box-shadow:0 20px 44px rgba(228,87,46,.18)}
+  #result .result-box{border:1.5px solid var(--line)!important;border-radius:24px!important;overflow:hidden}
+  details summary{border-radius:14px}
+  details summary:hover{background:var(--mint)!important}
+  /* CTA + footer */
+  .cta-box{background:var(--mint)!important;border:1.5px solid var(--mint-deep)!important;border-radius:32px!important;
+    box-shadow:0 18px 40px rgba(31,77,58,.12)}
+  footer{background:var(--green-dark)!important;color:#DCE9DE!important;border-top:none!important}
+  footer a{color:#fff!important}
+  /* reveal stagger */
+  .reveal-item{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal-item.is-visible{opacity:1;transform:none}
+  @media (max-width:767px){
+    #hero{min-height:0!important;padding:1.5rem 0 16rem!important}
+    .hero-scene img{object-position:center 70%}
+    .hero-scene::after{background:linear-gradient(180deg,rgba(255,248,236,.75) 0%,rgba(255,248,236,.28) 42%,rgba(255,248,236,0) 72%),
+      linear-gradient(0deg,var(--cream) 0%,rgba(255,248,236,0) 14%)}
+    .hero-sun{width:48px;height:48px;top:5%;right:6%}
+    .cloud-a{left:56%}
+    .hero-panel{padding:1.15rem 1rem;border-radius:22px;max-width:calc(100vw - 2.5rem)}
+    .hero-panel>div{gap:1rem!important}
+    .hero-panel .vertical-rl{font-size:1.5rem;line-height:1.65;letter-spacing:.04em}
+    .hero-panel .vertical-rl span{letter-spacing:.04em!important}
+    .hero-panel .justify-end{max-width:142px}
+    .hero-panel .justify-end a{padding-left:.75rem;padding-right:.75rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero-sun,.hero-cloud{animation:none!important}
+    .lift,.reveal-item,a[class*="rounded"]{transition:none!important}
+    .lift:hover{transform:none}
+    .reveal-item{opacity:1!important;transform:none!important}
+  }
+
+  /* illustration bands distributed across the page */
+  .scene-band{position:relative;overflow:hidden;border-radius:32px;border:1.5px solid var(--line);
+    box-shadow:0 16px 38px rgba(31,77,58,.13)}
+  .scene-band img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+  .band-working{height:340px;margin-top:3.5rem}
+  .band-working img{object-position:center 42%}
+  .band-rocket{height:210px;margin-top:2.5rem}
+  .band-rocket img{object-position:26% 30%}
+  .band-pricing{height:170px;margin:-2rem 0 3rem}
+  .band-pricing img{object-position:70% 58%}
+  .band-articles{height:190px;margin-bottom:3rem}
+  .band-articles img{object-position:78% 40%}
+  .cta-scene{position:absolute;inset:0;overflow:hidden}
+  .cta-scene img{width:100%;height:120%;object-fit:cover;object-position:center 66%;opacity:.20}
+  .footer-scene{height:190px;overflow:hidden}
+  .footer-scene img{width:100%;height:130%;object-fit:cover;object-position:center 78%;display:block}
+  .article-band{height:96px;overflow:hidden;border-bottom:1.5px solid var(--line)}
+  .article-band img{width:100%;height:160%;object-fit:cover;object-position:center 34%;display:block}
+  @media (max-width:767px){
+    .band-working{height:220px}.band-rocket{height:150px}
+    .band-pricing{height:120px}.band-articles{height:130px}
+    .footer-scene{height:130px}.article-band{height:70px}
+  }
+</style>
+<style data-purpose="line-breaks">
+  /* natural Japanese line breaking: strict kinsoku, no orphan last lines */
+  body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+  h1,h2,h3,h4{text-wrap:balance}
+  p,li,td,th,summary,figcaption,blockquote,div,span{text-wrap:pretty;word-break:auto-phrase}
+  header a{white-space:nowrap}
+  header span{white-space:nowrap}
+  @media (max-width:767px){
+    header .max-w-7xl{padding-left:.6rem;padding-right:.6rem}
+    header span.text-\[10px\]{font-size:8.5px;letter-spacing:-.02em}
+    header .space-x-4{gap:.45rem}
+    header .space-x-4>*{margin-left:0!important}
+    header a.px-4{padding-left:.65rem;padding-right:.65rem;font-size:.78rem}
+  }
+  /* hero sub-copy: avoid a lone final character */
+  .hero-panel .justify-end{max-width:232px}
+  .hero-panel .justify-end>div:first-child{text-wrap:balance;word-break:auto-phrase}
+  /* CTA sub-buttons keep their labels on one line */
+  .cta-box a span{white-space:nowrap}
+  @media (max-width:767px){
+    .hero-panel .justify-end{max-width:158px}
+    .text-spacing-lg{letter-spacing:.03em}
+    .cta-box a.px-6{padding-left:.9rem;padding-right:.9rem}
+    #articles h2{font-size:1.45rem;letter-spacing:0;word-break:auto-phrase}
+  }
+</style>
+</head>
+<body class="text-brand-textGray font-sans">
 <!-- BEGIN: Header -->
 <header class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-gray-100">
 <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
@@ -117,7 +264,7 @@
 </nav>
 <div class="flex items-center space-x-4">
 <a class="text-brand-blue text-sm font-bold border border-brand-blue px-4 py-2 rounded hover:bg-brand-blue hover:text-white transition" href="https://forms.gle/JKnYPQbxd2nZUj9V9" target="_blank">資料請求</a>
-<a class="bg-brand-blue text-white text-sm font-bold px-4 py-2 rounded hover:bg-blue-600 transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">今すぐ申し込む</a>
+<a class="btn-accent text-sm font-bold px-4 py-2 rounded-full transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">今すぐ申し込む</a>
 </div>
 </div>
 </header>
@@ -126,7 +273,7 @@
 <!-- BEGIN: HeroSection -->
 <section id="hero" class="relative bg-white min-h-0 md:min-h-[800px] py-16 md:py-0 flex items-center overflow-hidden">
 <div class="max-w-7xl mx-auto px-4 w-full grid md:grid-cols-2 gap-8 items-center relative z-10">
-<div class="z-10 md:ml-12">
+<div class="z-10 md:ml-12 hero-panel">
 <div class="flex flex-row items-end gap-6 md:gap-10">
   <!-- Vertical Text -->
   <div class="vertical-rl font-serif text-3xl md:text-5xl font-bold tracking-widest leading-relaxed shrink-0">
@@ -138,7 +285,7 @@
       あなただけの物語で合格のその先へ。
     </div>
     <div class="mt-6 md:mt-8 flex flex-col gap-3">
-      <a class="bg-brand-blue text-white px-6 md:px-8 py-2.5 md:py-3 rounded-full font-bold hover:opacity-90 transition text-center text-xs md:text-sm whitespace-nowrap" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3zduCb_IDTUgkxDKQYeoLT-i0rlce9Kbc2dmEa5EnAxD96amtoVUwO746TWUepU79XrN3Ng-m6" target="_blank">無料体験を予約</a>
+      <a class="btn-accent px-6 md:px-8 py-2.5 md:py-3 rounded-full font-bold transition text-center text-xs md:text-sm whitespace-nowrap" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3zduCb_IDTUgkxDKQYeoLT-i0rlce9Kbc2dmEa5EnAxD96amtoVUwO746TWUepU79XrN3Ng-m6" target="_blank">無料体験を予約</a>
       <a class="bg-white border border-brand-blue text-brand-blue px-6 md:px-8 py-2.5 md:py-3 rounded-full font-bold hover:bg-brand-lightBlue transition text-center text-xs md:text-sm whitespace-nowrap" href="https://forms.gle/JKnYPQbxd2nZUj9V9" target="_blank">資料請求する</a>
     </div>
   </div>
@@ -148,9 +295,12 @@
 <div class="hidden md:block"></div>
 </div>
 <!-- Desktop & Mobile illustration positioned absolute to background -->
-<div class="absolute right-0 top-0 w-full md:w-[55%] h-full z-0 flex items-center justify-end pointer-events-none md:pointer-events-auto opacity-30 md:opacity-100">
-<img alt="瀬戸内海の見える教室で学ぶ生徒たちと講師のイラスト" class="w-full h-auto max-h-full object-contain object-center md:object-right" src="/hero-illustration.jpg">
+<div class="hero-scene" aria-hidden="true">
+<img id="hero-aerial" alt="筑波山と宇宙センターのロケットが見える、筑波の街全体を俯瞰したイラスト" src="/tsukuba-aerial-hero.jpg">
 </div>
+<div class="hero-sun" aria-hidden="true"></div>
+<div class="hero-cloud cloud-a" aria-hidden="true"></div>
+<div class="hero-cloud cloud-b" aria-hidden="true"></div>
 </section>
 <!-- END: HeroSection -->
 <!-- BEGIN: StorySection -->
@@ -170,6 +320,7 @@
 <p class="">誰も、受験にも人生にも責任をとってはくれない。<br>だからこそ、自分で考えて、選択して、人生を自分の足で歩んでいってほしい。</p>
 <p class="">本気で変わりたい、あなたを応援します。</p>
 </div>
+<div class="scene-band band-working reveal-item" aria-hidden="true"><img data-parallax="0.06" src="/working-together.jpg" alt=""></div>
 </div>
 </section>
 <!-- END: StorySection -->
@@ -193,6 +344,7 @@
 </div>
 <div class="flex-1 flex flex-col items-center">
 <img alt="nicoas logo" class="w-80 md:w-[480px] object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCa14-YeBYgGlwm_EDlj6ht1CruzXtybxjWZY7V0ysfjeaMW9tmvPnYVKmVWURdAPEDwewViXeeM_Gj-XCviPhC99-ei_RO1ZCUp3JbeSAAnvZCz3SCT_0CJzw9dTsLck8RVN1cBVR_aTJ0TKjVdUj2P-VCETRSYKx4j2Is_HflsrZdYm5_crxrfle5pbJBwTWQ2sx6BvGpSZTWyXi8yuNV2uRJ98MEeIOfGAU4jtOCLSzFj5OrAT2v52LnHCwcqNMfDuwQ0PpqfZt">
+<div class="scene-band band-rocket reveal-item w-full" aria-hidden="true"><img data-parallax="0.05" src="/tsukuba-aerial.jpg" alt=""></div>
 
 </div>
 </div>
@@ -203,9 +355,10 @@
 <div class="max-w-7xl mx-auto px-4 text-center">
 <span class="text-brand-blue font-bold block mb-4">● コース</span>
 <h2 class="text-3xl md:text-4xl font-bold mb-16">料金プラン</h2>
+<div class="scene-band band-pricing reveal-item" aria-hidden="true"><img data-parallax="0.04" src="/tsukuba-aerial.jpg" alt=""></div>
 <div class="grid md:grid-cols-3 gap-8 text-left">
 <!-- Card 1 -->
-<div class="border border-gray-200 rounded-2xl p-8 flex flex-col">
+<div class="lift reveal-item rounded-2xl p-8 flex flex-col">
 <div class="text-center mb-6">
 <span class="bg-gray-100 text-gray-600 text-xs px-4 py-1 rounded-full font-bold">必要な時だけ</span>
 <h3 class="text-lg font-bold mt-2">単発・スポット対策</h3>
@@ -225,7 +378,7 @@
 <a class="mt-auto border border-brand-blue text-brand-blue text-center py-3 rounded-lg font-bold text-sm hover:bg-brand-lightBlue transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">お申し込みはこちら →</a>
 </div>
 <!-- Card 2 (Recommended) -->
-<div class="border-2 border-brand-blue rounded-2xl p-8 flex flex-col relative scale-105 bg-white shadow-xl">
+<div class="lift reveal-item recommended-card rounded-2xl p-8 flex flex-col relative md:scale-105 bg-white">
 <div class="text-center mb-6">
 <span class="bg-brand-blue text-white text-xs px-4 py-1 rounded-full font-bold">本気で合格したい方へ</span>
 <h3 class="text-lg font-bold mt-2">総合型選抜 伴走コース</h3>
@@ -242,10 +395,10 @@
 <li class="flex items-center"><span class="text-brand-blue mr-2">✔</span>優先サポート対応</li>
 <li class="flex items-center"><span class="text-brand-blue mr-2">✔</span>ユーザー数は最大10名まで</li>
 </ul>
-<a class="mt-auto bg-brand-blue text-white text-center py-3 rounded-lg font-bold text-sm hover:opacity-90 transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">お申し込みはこちら →</a>
+<a class="mt-auto btn-accent text-center py-3 rounded-full font-bold text-sm transition" href="https://docs.google.com/forms/d/e/1FAIpQLSe-ooG6_6YwwjzUh1JD9dx69ufGVWFyy4xD4Fh1LHqoH4zvqw/viewform?usp=dialog" target="_blank">お申し込みはこちら →</a>
 </div>
 <!-- Card 3 -->
-<div class="border border-gray-200 rounded-2xl p-8 flex flex-col">
+<div class="lift reveal-item rounded-2xl p-8 flex flex-col">
 <div class="text-center mb-6">
 <span class="bg-gray-100 text-gray-600 text-xs px-4 py-1 rounded-full font-bold">小中学生向け</span>
 <h3 class="text-lg font-bold mt-2">探究学習サポート</h3>
@@ -280,7 +433,7 @@
           </p>
 </div>
 <div class="grid md:grid-cols-3 gap-6">
-<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+<div class="lift reveal-item bg-white p-6 rounded-lg shadow-sm">
 <h4 class="font-bold mb-4 border-b pb-2">将来は国際的な社長に。</h4>
 <p class="text-xs text-gray-600 leading-relaxed">
               受験の一年前くらいから、段階的に準備を進めていくので、ぎりぎりで焦ることがないという点が自分にプラスだったと感じました。また、イメージが不明確な際は、マインドマップを描き、具体的な作業に取り組めたことも良かったです。
@@ -289,7 +442,7 @@
             </p>
 <div class="mt-4 text-xs font-bold text-gray-400">Y.T.R</div>
 </div>
-<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+<div class="lift reveal-item bg-white p-6 rounded-lg shadow-sm">
 <h4 class="font-bold mb-4 border-b pb-2">養護教諭として学校現場へ。</h4>
 <p class="text-xs text-gray-600 leading-relaxed">
               勉強はもともと得意ではなかったですが、総合型選抜を通していろんな視点から物事を見るようになったと思います。また、自分の受ける大学の試験方式に柔軟に対応してもらえて助かりました。
@@ -301,7 +454,7 @@
             </p>
 <div class="mt-4 text-xs font-bold text-gray-400">H.T</div>
 </div>
-<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+<div class="lift reveal-item bg-white p-6 rounded-lg shadow-sm">
 <h4 class="font-bold mb-4 border-b pb-2">管理栄養士として救える人に</h4>
 <p class="text-xs text-gray-600 leading-relaxed">
               受験対策を通して、自己分析を行ったりして私の得意なことや苦手なことを具体的に知ることが出来ました。そのおかげで、面接時の答え方や小論文の文章などを考える事が出来ました。
@@ -320,7 +473,7 @@
 <div class="text-center mb-12">
 <span class="text-brand-blue font-bold block mb-4">● 合格実績</span>
 </div>
-<div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+<div class="result-box bg-white rounded-xl overflow-hidden shadow-sm">
 <div class="bg-brand-blue text-white py-4 px-8 font-bold">合格実績</div>
 <div class="p-8 grid md:grid-cols-1 gap-8 text-sm text-gray-700"><div class="space-y-2">
   <!-- 2025年度 -->
@@ -395,10 +548,11 @@
   推薦・総合型選抜対策から、モチベーション維持、保護者の方のサポート方法まで、役立つ情報を発信しています。
 </p>
 </div>
+<div class="scene-band band-articles reveal-item" aria-hidden="true"><img data-parallax="0.05" src="/working-together.jpg" alt=""></div>
 
 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
   <!-- Article 9 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">受験生向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/sfc-ao-guide.html">偏差値36の離島の高校から慶応SFC AO合格した私の完全攻略法</a>
@@ -409,7 +563,7 @@
     <a href="/articles/sfc-ao-guide.html" class="text-xs font-bold text-brand-blue hover:underline">記事を読む →</a>
   </div>
   <!-- Article 1 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">保護者向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/motivation.html">子どもの受験勉強のモチベーションが低下した時の正しいサポート方法</a>
@@ -421,7 +575,7 @@
   </div>
 
   <!-- Article 2 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">保護者向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/ao-vs-general.html">総合型選抜（AO入試）と一般入試の違いと親の役割</a>
@@ -433,7 +587,7 @@
   </div>
 
   <!-- Article 3 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">保護者向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/coaching-vs-cram.html">塾とコーチングの費用対効果の違いとは？</a>
@@ -445,7 +599,7 @@
   </div>
 
   <!-- Article 4 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">生徒向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/self-analysis.html">自己分析のやり方がわからない時に試したい5つのステップ</a>
@@ -457,7 +611,7 @@
   </div>
 
   <!-- Article 5 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">生徒向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/interview.html">総合型選抜の面接で緊張しないコツと魅力的な自己PR</a>
@@ -469,7 +623,7 @@
   </div>
 
   <!-- Article 6 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">生徒向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/essay.html">志望理由書をスラスラ書くための基本構成と注意点</a>
@@ -481,7 +635,7 @@
   </div>
 
   <!-- Article 7 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">生徒向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/balancing.html">部活・学校行事と総合型選抜対策を両立する時間管理術</a>
@@ -493,7 +647,7 @@
   </div>
 
   <!-- Article 8 -->
-  <div class="bg-white border border-gray-100 rounded-xl p-6 flex flex-col hover:shadow-md transition">
+  <div class="lift reveal-item bg-white rounded-xl p-6 flex flex-col">
     <span class="bg-brand-lightBlue text-brand-blue text-[10px] px-3 py-1 rounded-full font-bold self-start mb-4">生徒向け</span>
     <h3 class="text-sm font-bold text-gray-800 mb-3 leading-snug hover:text-brand-blue transition">
       <a href="/articles/mental-health.html">受験期のメンタルケアと不安やプレッシャーへの対処法</a>
@@ -508,13 +662,14 @@
 </section>
 
 <!-- BEGIN: CTASection -->
-<section class="py-24 bg-brand-lightBlue/30">
-<div class="max-w-5xl mx-auto px-4">
-<div class="bg-gray-50 border border-gray-200 rounded-2xl p-12 text-center">
+<section class="py-24" style="background:var(--cream)">
+<div class="cta-scene" aria-hidden="true"><img data-parallax="0.08" src="/tsukuba-aerial.jpg" alt=""></div>
+<div class="max-w-5xl mx-auto px-4 relative">
+<div class="cta-box reveal-item rounded-2xl p-12 text-center">
 <p class="text-sm font-bold text-gray-500 mb-2">無料相談会実施中！</p>
 <h2 class="text-3xl md:text-4xl font-bold text-brand-blue mb-8">無料体験入会はこちら</h2>
 <div class="flex flex-col md:flex-row items-center justify-center gap-6">
-<a class="bg-brand-blue text-white px-12 py-4 rounded-lg font-bold text-lg hover:opacity-90 transition w-full md:w-auto" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3zduCb_IDTUgkxDKQYeoLT-i0rlce9Kbc2dmEa5EnAxD96amtoVUwO746TWUepU79XrN3Ng-m6" target="_blank">無料体験を予約</a>
+<a class="btn-accent px-12 py-4 rounded-full font-bold text-lg transition w-full md:w-auto" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3zduCb_IDTUgkxDKQYeoLT-i0rlce9Kbc2dmEa5EnAxD96amtoVUwO746TWUepU79XrN3Ng-m6" target="_blank">無料体験を予約</a>
 <div class="flex gap-4 w-full md:w-auto">
 <a class="flex-1 border border-gray-300 bg-white px-6 py-4 rounded-lg text-sm font-bold flex items-center justify-between hover:bg-gray-50 transition" href="https://forms.gle/JKnYPQbxd2nZUj9V9" target="_blank">
 <span class="">資料請求する</span>
@@ -532,6 +687,7 @@
 <!-- END: CTASection -->
 </main>
 <!-- BEGIN: Footer -->
+<div class="footer-scene" aria-hidden="true"><img data-parallax="0.05" src="/tsukuba-aerial.jpg" alt=""></div>
 <footer class="py-12 bg-white border-t border-gray-100">
 <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
 <div class="flex space-x-6 mb-4 md:mb-0">
@@ -573,6 +729,58 @@
         btn.classList.add('hover-float');
       }
     });
+
+    // Stagger reveal for cards
+    const items = document.querySelectorAll('.reveal-item');
+    const itemObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (Array.from(items).indexOf(entry.target) % 4) * 90 + 'ms';
+          entry.target.classList.add('is-visible');
+          itemObserver.unobserve(entry.target);
+        }
+      });
+    }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+    items.forEach(el => itemObserver.observe(el));
+
+    // Gentle hero parallax
+    const heroImg = document.getElementById('hero-aerial');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroImg && !reduceMotion) {
+      let ticking = false;
+      const onScroll = () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const y = Math.min(window.scrollY, window.innerHeight);
+            heroImg.style.transform = 'translateY(' + (y * 0.12) + 'px) scale(1.04)';
+            ticking = false;
+          });
+          ticking = true;
+        }
+      };
+      heroImg.style.transform = 'scale(1.04)';
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    // Gentle parallax for illustration bands
+    if (!reduceMotion) {
+      const pxEls = document.querySelectorAll('[data-parallax]');
+      let pxTicking = false;
+      const pxUpdate = () => {
+        pxEls.forEach(el => {
+          const r = el.parentElement.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          const speed = parseFloat(el.dataset.parallax || '0.05');
+          const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -speed;
+          el.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+        });
+        pxTicking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!pxTicking) { requestAnimationFrame(pxUpdate); pxTicking = true; }
+      }, { passive: true });
+      pxUpdate();
+    }
   });
 </script>
 
