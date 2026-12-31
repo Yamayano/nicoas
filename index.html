@@ -197,14 +197,14 @@
   .scene-band{position:relative;overflow:hidden;border-radius:32px;border:1.5px solid var(--line);
     box-shadow:0 16px 38px rgba(31,77,58,.13)}
   .scene-band img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
-  .band-working{height:340px;margin-top:3.5rem}
-  .band-working img{object-position:center 46%}
-  .band-rocket{height:210px;margin-top:2.5rem}
-  .band-rocket img{object-position:26% 30%}
+  html,body{overflow-x:clip}
+  .band-working{width:min(1180px,94vw);height:430px;margin-top:3.5rem;
+    left:50%;margin-left:calc(-1*min(590px,47vw))}
+  .band-working img{position:relative;top:-9%;object-position:center 100%}
   .band-pricing{height:170px;margin:-2rem 0 3rem}
   .band-pricing img{object-position:70% 58%}
-  .band-articles{height:190px;margin-bottom:3rem}
-  .band-articles img{object-position:center 48%}
+  .band-articles{width:min(1180px,94vw);height:430px;margin:0 auto 3rem}
+  .band-articles img{position:relative;top:-9%;object-position:center 100%}
   .cta-scene{position:absolute;inset:0;overflow:hidden}
   .cta-scene img{width:100%;height:120%;object-fit:cover;object-position:center 66%;opacity:.20}
   .footer-scene{height:190px;overflow:hidden}
@@ -212,8 +212,10 @@
   .article-band{height:96px;overflow:hidden;border-bottom:1.5px solid var(--line)}
   .article-band img{width:100%;height:160%;object-fit:cover;object-position:center 34%;display:block}
   @media (max-width:767px){
-    .band-working{height:220px}.band-rocket{height:150px}
-    .band-pricing{height:120px}.band-articles{height:130px}
+    .band-working{height:260px}
+    .band-working img,.band-articles img{width:165%;max-width:none;left:-40%;
+      height:calc(100% + 50px);top:-25px}
+    .band-pricing{height:120px}.band-articles{width:100%;height:260px}
     .footer-scene{height:130px}.article-band{height:70px}
   }
 </style>
@@ -341,8 +343,6 @@
 </div>
 <div class="flex-1 flex flex-col items-center">
 <img alt="nicoas logo" class="w-80 md:w-[480px] object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCa14-YeBYgGlwm_EDlj6ht1CruzXtybxjWZY7V0ysfjeaMW9tmvPnYVKmVWURdAPEDwewViXeeM_Gj-XCviPhC99-ei_RO1ZCUp3JbeSAAnvZCz3SCT_0CJzw9dTsLck8RVN1cBVR_aTJ0TKjVdUj2P-VCETRSYKx4j2Is_HflsrZdYm5_crxrfle5pbJBwTWQ2sx6BvGpSZTWyXi8yuNV2uRJ98MEeIOfGAU4jtOCLSzFj5OrAT2v52LnHCwcqNMfDuwQ0PpqfZt">
-<div class="scene-band band-rocket reveal-item w-full" aria-hidden="true"><img data-parallax="0.05" src="/tsukuba-aerial.jpg" alt=""></div>
-
 </div>
 </div>
 </section>
